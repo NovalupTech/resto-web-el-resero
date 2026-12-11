@@ -147,8 +147,8 @@ export default {
         secondary: SECONDARY_COLORS,
       },
       fontFamily: {
-        'display': ['Playfair Display', 'serif'],
-        'body': ['Inter', 'sans-serif'],
+        'display': ['Playfair Display Variable', 'Playfair Display', 'serif'],
+        'body': ['Inter Variable', 'Inter', 'sans-serif'],
       }
     },
   },

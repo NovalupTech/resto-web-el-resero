@@ -19,6 +19,9 @@ const hero_video = import.meta.env.PUBLIC_HERO_VIDEO;
           autoplay
           muted
           loop
+          playsinline
+          webkit-playsinline
+          preload="metadata"
         />
       ) : (
         <img 
@@ -91,7 +94,7 @@ const hero_video = import.meta.env.PUBLIC_HERO_VIDEO;
 <!-- Custom Styles -->
 <style>
   .resero {
-    font-family: 'Baloo 2', sans-serif !important;
+    font-family: 'Baloo 2 Variable', 'Baloo 2', sans-serif !important;
     font-size: 80px !important;
     color: #fbb03b !important; /* Amarillo aproximado */
     margin: 0 !important;
