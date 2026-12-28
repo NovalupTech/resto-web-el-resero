@@ -1,57 +1,113 @@
 ---
 // Aviso de vacaciones (modal que se muestra al ingresar a la web)
+import '@fontsource-variable/playfair-display/wght-italic.css';
 ---
 
 <div
   id="vacation-notice-modal"
-  class="fixed inset-0 z-[60] hidden items-center justify-center bg-secondary-900/70 p-4 backdrop-blur-sm"
+  class="fixed inset-0 z-[60] hidden items-center justify-center bg-secondary-900/80 p-3 backdrop-blur-sm sm:p-4"
   role="dialog"
   aria-modal="true"
   aria-labelledby="vacation-notice-title"
 >
-  <div class="vacation-notice-card relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-2xl">
+  <div class="vacation-notice-shell relative w-full max-w-md sm:max-w-lg">
+    <div class="vacation-notice-card relative max-h-[92dvh] w-full overflow-y-auto overflow-x-hidden rounded-[2rem] p-[6px]">
+      <div class="vacation-blue relative rounded-[1.7rem] p-2 sm:p-3">
+        <div class="flex flex-col items-center">
+          <!-- Cabecera -->
+          <div class="relative z-10 inline-flex items-center justify-center rounded-full border-[3px] border-[#e3a418] bg-gradient-to-b from-[#1b4aa8] via-[#0d2f73] to-[#071f52] px-4 py-2 shadow-[0_6px_18px_rgba(0,0,0,0.4),inset_0_1px_0_rgba(255,255,255,0.3)] sm:px-8 sm:py-3">
+            <h2
+              id="vacation-notice-title"
+              class="font-display text-lg font-black italic leading-none text-white sm:text-3xl"
+            >
+              Hola: <span class="vacation-gold-text">(El Resero)</span>
+            </h2>
+          </div>
+
+          <!-- Panel crema -->
+          <div class="vacation-panel relative -mt-4 w-full rounded-[1.25rem] px-4 pb-6 pt-9 text-center sm:px-8 sm:pb-8 sm:pt-11">
+            <!-- Filigranas decorativas -->
+            <svg class="pointer-events-none absolute left-0 top-0 h-11 w-11 opacity-90 sm:h-16 sm:w-16" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M6 94 C2 58 14 26 46 10 C32 28 28 48 36 62 C41 72 55 72 60 62 C64 53 56 44 47 47 C41 49 40 57 46 61" stroke="#d99a12" stroke-width="5" stroke-linecap="round" />
+              <path d="M12 94 C18 84 26 78 38 76" stroke="#d99a12" stroke-width="3" stroke-linecap="round" />
+              <path d="M72 16 L75 8 L78 16 L86 19 L78 22 L75 30 L72 22 L64 19 Z" fill="#e3a418" />
+              <circle cx="62" cy="36" r="2.5" fill="#f7d774" />
+            </svg>
+            <svg class="pointer-events-none absolute right-0 top-0 h-11 w-11 rotate-90 opacity-90 sm:h-16 sm:w-16" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M6 94 C2 58 14 26 46 10 C32 28 28 48 36 62 C41 72 55 72 60 62 C64 53 56 44 47 47 C41 49 40 57 46 61" stroke="#d99a12" stroke-width="5" stroke-linecap="round" />
+              <path d="M12 94 C18 84 26 78 38 76" stroke="#d99a12" stroke-width="3" stroke-linecap="round" />
+              <path d="M72 16 L75 8 L78 16 L86 19 L78 22 L75 30 L72 22 L64 19 Z" fill="#e3a418" />
+              <circle cx="62" cy="36" r="2.5" fill="#f7d774" />
+            </svg>
+            <svg class="pointer-events-none absolute bottom-0 right-0 h-11 w-11 rotate-180 opacity-90 sm:h-16 sm:w-16" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M6 94 C2 58 14 26 46 10 C32 28 28 48 36 62 C41 72 55 72 60 62 C64 53 56 44 47 47 C41 49 40 57 46 61" stroke="#d99a12" stroke-width="5" stroke-linecap="round" />
+              <path d="M12 94 C18 84 26 78 38 76" stroke="#d99a12" stroke-width="3" stroke-linecap="round" />
+              <path d="M72 16 L75 8 L78 16 L86 19 L78 22 L75 30 L72 22 L64 19 Z" fill="#e3a418" />
+              <circle cx="62" cy="36" r="2.5" fill="#f7d774" />
+            </svg>
+            <svg class="pointer-events-none absolute bottom-0 left-0 h-11 w-11 -rotate-90 opacity-90 sm:h-16 sm:w-16" viewBox="0 0 100 100" fill="none" aria-hidden="true">
+              <path d="M6 94 C2 58 14 26 46 10 C32 28 28 48 36 62 C41 72 55 72 60 62 C64 53 56 44 47 47 C41 49 40 57 46 61" stroke="#d99a12" stroke-width="5" stroke-linecap="round" />
+              <path d="M12 94 C18 84 26 78 38 76" stroke="#d99a12" stroke-width="3" stroke-linecap="round" />
+              <path d="M72 16 L75 8 L78 16 L86 19 L78 22 L75 30 L72 22 L64 19 Z" fill="#e3a418" />
+              <circle cx="62" cy="36" r="2.5" fill="#f7d774" />
+            </svg>
+
+            <div class="relative z-10">
+              <div class="relative">
+                <span class="absolute -left-1 top-0 hidden text-[#e3a418] drop-shadow-[0_1px_0_rgba(255,255,255,0.8)] sm:block sm:text-xl" aria-hidden="true">★</span>
+                <span class="absolute -right-1 top-0 hidden text-[#e3a418] drop-shadow-[0_1px_0_rgba(255,255,255,0.8)] sm:block sm:text-xl" aria-hidden="true">★</span>
+                <p class="font-display text-[15px] font-bold italic leading-snug text-[#1b1b1b] sm:text-xl">
+                  les comunica a sus distinguidos clientes que
+                </p>
+              </div>
+
+              <p class="mt-1.5 font-display text-lg font-black italic leading-tight text-[#c2181b] [text-shadow:0_1px_0_rgba(255,255,255,0.85)] sm:mt-2 sm:text-2xl">
+                estaremos cerrados por vacaciones
+              </p>
+
+              <div class="mt-4 flex flex-col items-center gap-2 sm:mt-5 sm:gap-2.5">
+                <div class="vacation-pill inline-flex items-baseline justify-center gap-1.5 rounded-full px-5 py-1.5 font-display text-base font-bold italic leading-tight sm:px-7 sm:py-2 sm:text-xl">
+                  <span class="text-white/80">desde el</span>
+                  <strong class="font-black not-italic text-white">1° de enero</strong>
+                </div>
+                <div class="vacation-pill inline-flex items-baseline justify-center gap-1.5 rounded-full px-5 py-1.5 font-display text-base font-bold italic leading-tight sm:px-7 sm:py-2 sm:text-xl">
+                  <span class="text-white/80">hasta el</span>
+                  <strong class="font-black not-italic text-white">20 de enero</strong>
+                </div>
+              </div>
+
+              <p class="mt-4 font-display text-[15px] font-bold italic leading-snug text-[#1b1b1b] sm:mt-5 sm:text-lg">
+                Muchas gracias por acompañarnos siempre.
+              </p>
+              <p class="mt-1 font-display text-lg font-black italic leading-tight text-[#c2181b] [text-shadow:0_1px_0_rgba(255,255,255,0.85)] sm:text-2xl">
+                ¡Feliz 2027! — Toni
+              </p>
+
+              <svg class="mx-auto mt-1 h-3 w-40 sm:w-52" viewBox="0 0 300 12" fill="none" aria-hidden="true">
+                <path d="M4 9 C80 2 220 2 296 8" stroke="#c2181b" stroke-width="5" stroke-linecap="round" />
+              </svg>
+
+              <button
+                id="vacation-notice-accept"
+                type="button"
+                class="vacation-btn mt-4 w-full rounded-full px-6 py-3 font-display text-lg font-bold tracking-wide text-white transition duration-300 hover:brightness-110 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#e3a418] focus-visible:ring-offset-2 focus-visible:ring-offset-[#fff8e7] sm:mt-5"
+              >
+                Entendido
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
     <button
       id="vacation-notice-close"
       type="button"
-      class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-secondary-500 transition-colors duration-300 hover:bg-secondary-100 hover:text-secondary-800"
+      class="absolute right-1 top-1 z-20 flex h-10 w-10 items-center justify-center rounded-full border-2 border-[#e3a418] bg-[#0d2f73] text-[#f7d774] shadow-lg transition duration-300 hover:bg-[#1b4aa8] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7d774] focus-visible:ring-offset-2 focus-visible:ring-offset-[#061a45] sm:right-2 sm:top-2"
       aria-label="Cerrar aviso"
     >
       <i class="fas fa-xmark text-lg" aria-hidden="true"></i>
     </button>
-
-    <div class="px-6 pb-6 pt-8 text-center sm:px-8 sm:pb-8">
-      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-100 text-primary-600">
-        <i class="fas fa-umbrella-beach text-2xl" aria-hidden="true"></i>
-      </div>
-
-      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">
-        Aviso importante
-      </p>
-      <h2
-        id="vacation-notice-title"
-        class="mt-2 font-display text-2xl font-bold text-secondary-800 sm:text-3xl"
-      >
-        Cerrado por vacaciones
-      </h2>
-
-      <p class="mt-4 text-base leading-relaxed text-secondary-700">
-        El Resero les comunica a sus distinguidos clientes que estaremos cerrados por vacaciones desde el
-        <strong class="font-semibold text-secondary-800">1° de enero</strong> hasta el
-        <strong class="font-semibold text-secondary-800">20 de enero</strong>.
-      </p>
-      <p class="mt-4 text-base leading-relaxed text-secondary-700">
-        Muchas gracias por acompañarnos siempre. ¡Feliz 2027!
-      </p>
-      <p class="mt-3 font-display text-lg italic text-secondary-800">— Toni</p>
-
-      <button
-        id="vacation-notice-accept"
-        type="button"
-        class="mt-6 w-full rounded-full bg-primary-500 px-6 py-3 font-medium text-white transition-colors duration-300 hover:bg-primary-600"
-      >
-        Entendido
-      </button>
-    </div>
   </div>
 </div>
 
@@ -60,8 +116,55 @@
     animation: vacation-notice-fade-in 0.25s ease-out;
   }
 
-  .vacation-notice-card {
+  .vacation-notice-shell {
     animation: vacation-notice-pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .vacation-notice-card {
+    background: linear-gradient(135deg, #f9e08a 0%, #d99a12 25%, #f7d774 50%, #c98a0a 75%, #f3cf63 100%);
+    box-shadow:
+      0 24px 60px rgba(0, 0, 0, 0.55),
+      inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+    scrollbar-width: thin;
+    scrollbar-color: #d99a12 rgba(255, 255, 255, 0.15);
+  }
+
+  .vacation-blue {
+    background: radial-gradient(circle at 50% 0%, #1a4aa5 0%, #0d2f73 45%, #061a45 100%);
+    box-shadow: inset 0 0 0 1px rgba(247, 215, 116, 0.35);
+  }
+
+  .vacation-panel {
+    background: radial-gradient(circle at 50% 20%, #fffdf6 0%, #fff8e7 65%, #f7ecd2 100%);
+    border: 2px solid #e3a418;
+    box-shadow:
+      inset 0 0 0 3px rgba(255, 255, 255, 0.65),
+      inset 0 0 18px rgba(217, 154, 18, 0.2);
+  }
+
+  .vacation-gold-text {
+    background: linear-gradient(180deg, #fdf0a8 0%, #f7d774 35%, #e3a418 70%, #f7d774 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    filter: drop-shadow(0 2px 1px rgba(0, 0, 0, 0.35));
+  }
+
+  .vacation-pill {
+    background: linear-gradient(180deg, #1b4aa8 0%, #0d2f73 55%, #071f52 100%);
+    border: 2px solid #e3a418;
+    box-shadow:
+      0 4px 12px rgba(6, 26, 69, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.3),
+      inset 0 -2px 4px rgba(0, 0, 0, 0.35);
+  }
+
+  .vacation-btn {
+    background: linear-gradient(180deg, #1b4aa8 0%, #0d2f73 55%, #071f52 100%);
+    border: 2px solid #e3a418;
+    box-shadow:
+      0 5px 14px rgba(6, 26, 69, 0.35),
+      inset 0 1px 0 rgba(255, 255, 255, 0.25);
   }
 
   @keyframes vacation-notice-fade-in {
@@ -86,7 +189,7 @@
 
   @media (prefers-reduced-motion: reduce) {
     #vacation-notice-modal,
-    .vacation-notice-card {
+    .vacation-notice-shell {
       animation: none;
     }
   }
@@ -99,7 +202,7 @@
 
     const acceptButton = document.getElementById('vacation-notice-accept');
     const closeButton = document.getElementById('vacation-notice-close');
-    const card = modal.querySelector('.vacation-notice-card');
+    const dialog = modal.querySelector('.vacation-notice-shell');
 
     const open = () => {
       modal.classList.remove('hidden');
@@ -135,8 +238,8 @@
         return;
       }
 
-      if (event.key === 'Tab' && card) {
-        const focusable = card.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+      if (event.key === 'Tab' && dialog) {
+        const focusable = dialog.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
         if (focusable.length === 0) return;
 
         const first = focusable[0];
