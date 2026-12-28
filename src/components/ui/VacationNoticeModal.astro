@@ -1,0 +1,158 @@
+---
+// Aviso de vacaciones (modal que se muestra al ingresar a la web)
+---
+
+<div
+  id="vacation-notice-modal"
+  class="fixed inset-0 z-[60] hidden items-center justify-center bg-secondary-900/70 p-4 backdrop-blur-sm"
+  role="dialog"
+  aria-modal="true"
+  aria-labelledby="vacation-notice-title"
+>
+  <div class="vacation-notice-card relative max-h-[90dvh] w-full max-w-md overflow-y-auto rounded-2xl bg-white shadow-2xl">
+    <button
+      id="vacation-notice-close"
+      type="button"
+      class="absolute right-3 top-3 flex h-10 w-10 items-center justify-center rounded-full text-secondary-500 transition-colors duration-300 hover:bg-secondary-100 hover:text-secondary-800"
+      aria-label="Cerrar aviso"
+    >
+      <i class="fas fa-xmark text-lg" aria-hidden="true"></i>
+    </button>
+
+    <div class="px-6 pb-6 pt-8 text-center sm:px-8 sm:pb-8">
+      <div class="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-full bg-primary-100 text-primary-600">
+        <i class="fas fa-umbrella-beach text-2xl" aria-hidden="true"></i>
+      </div>
+
+      <p class="text-xs font-semibold uppercase tracking-[0.2em] text-primary-600">
+        Aviso importante
+      </p>
+      <h2
+        id="vacation-notice-title"
+        class="mt-2 font-display text-2xl font-bold text-secondary-800 sm:text-3xl"
+      >
+        Cerrado por vacaciones
+      </h2>
+
+      <p class="mt-4 text-base leading-relaxed text-secondary-700">
+        El Resero les comunica a sus distinguidos clientes que estaremos cerrados por vacaciones desde el
+        <strong class="font-semibold text-secondary-800">1° de enero</strong> hasta el
+        <strong class="font-semibold text-secondary-800">20 de enero</strong>.
+      </p>
+      <p class="mt-4 text-base leading-relaxed text-secondary-700">
+        Muchas gracias por acompañarnos siempre. ¡Feliz 2027!
+      </p>
+      <p class="mt-3 font-display text-lg italic text-secondary-800">— Toni</p>
+
+      <button
+        id="vacation-notice-accept"
+        type="button"
+        class="mt-6 w-full rounded-full bg-primary-500 px-6 py-3 font-medium text-white transition-colors duration-300 hover:bg-primary-600"
+      >
+        Entendido
+      </button>
+    </div>
+  </div>
+</div>
+
+<style>
+  #vacation-notice-modal {
+    animation: vacation-notice-fade-in 0.25s ease-out;
+  }
+
+  .vacation-notice-card {
+    animation: vacation-notice-pop-in 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  @keyframes vacation-notice-fade-in {
+    from {
+      opacity: 0;
+    }
+    to {
+      opacity: 1;
+    }
+  }
+
+  @keyframes vacation-notice-pop-in {
+    from {
+      opacity: 0;
+      transform: translateY(16px) scale(0.96);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    #vacation-notice-modal,
+    .vacation-notice-card {
+      animation: none;
+    }
+  }
+</style>
+
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const modal = document.getElementById('vacation-notice-modal');
+    if (!modal) return;
+
+    const acceptButton = document.getElementById('vacation-notice-accept');
+    const closeButton = document.getElementById('vacation-notice-close');
+    const card = modal.querySelector('.vacation-notice-card');
+
+    const open = () => {
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      document.body.style.overflow = 'hidden';
+      if (acceptButton) acceptButton.focus();
+    };
+
+    const close = () => {
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+      document.body.style.overflow = '';
+    };
+
+    const dismiss = () => {
+      close();
+    };
+
+    closeButton?.addEventListener('click', dismiss);
+    acceptButton?.addEventListener('click', dismiss);
+
+    // Cerrar al hacer clic en el fondo
+    modal.addEventListener('click', function (event) {
+      if (event.target === modal) dismiss();
+    });
+
+    // Cerrar con Escape y mantener el foco dentro del modal con Tab
+    document.addEventListener('keydown', function (event) {
+      if (modal.classList.contains('hidden')) return;
+
+      if (event.key === 'Escape') {
+        dismiss();
+        return;
+      }
+
+      if (event.key === 'Tab' && card) {
+        const focusable = card.querySelectorAll<HTMLElement>('button, [href], input, select, textarea, [tabindex]:not([tabindex="-1"])');
+        if (focusable.length === 0) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        const active = document.activeElement;
+
+        if (event.shiftKey && active === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && active === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    });
+
+    open();
+  });
+</script>

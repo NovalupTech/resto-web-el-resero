@@ -7,6 +7,7 @@ import '@fortawesome/fontawesome-free/css/solid.min.css';
 import '@fortawesome/fontawesome-free/css/brands.min.css';
 import WhatsappButton from '../components/ui/WhatsappButton.astro';
 import InstagramButton from '../components/ui/InstagramButton.astro';
+import VacationNoticeModal from '../components/ui/VacationNoticeModal.astro';
 const name = import.meta.env.PUBLIC_NAME;
 const logo = import.meta.env.PUBLIC_LOGO;
 const siteUrl = import.meta.env.PUBLIC_SITE_URL || Astro.url.origin;
@@ -119,7 +120,9 @@ export interface Props {
   </script>
   <body class="font-body text-secondary-800 bg-white">
     <slot />
-    
+
+    <VacationNoticeModal />
+
     <!-- Floating Buttons -->
     <WhatsappButton />
     <InstagramButton />
